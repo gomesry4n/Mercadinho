@@ -1,0 +1,29 @@
+﻿@model List<Mercadinho.Models.Categoria>
+
+<h2>Categorias</h2>
+
+<a asp-action="Create" class="btn btn-primary">Criar</a>
+
+<br />
+<br />
+
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>Nome</th>
+			<th>Ações</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var categoria in Model)
+		{
+			<tr>
+				<td>@categoria.Nome</td>
+				<td>
+					<a asp-action="Edit" asp-route-id="@categoria.Id" class="btn btn-outline-dark">Editar</a>
+					<a asp-action="Delete" asp-route-id="@categoria.Id" class="btn btn-outline-danger">Excluir</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

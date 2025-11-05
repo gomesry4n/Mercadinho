@@ -1,0 +1,17 @@
+﻿@model Categoria
+
+<h2>Criar Categoria</h2>
+<br />
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Nome"></label>
+        <input asp-for="Nome" class="form-control" />
+        <span asp-validation-for="Nome" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-action="Index" class="btn btn-dark">Cancelar</a>
+</form>

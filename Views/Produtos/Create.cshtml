@@ -1,0 +1,51 @@
+﻿@model Mercadinho.Models.Produto
+
+<h2>Criar Produto</h2>
+<br />
+
+<form asp-action="Create" method="post">
+
+	<div class="form-group">
+		<label asp-for="Nome" class="control-lab"></label>
+		<input asp-for="Nome" class="form-control" />
+		<span asp-validation-for="Nome" class="text-danger"></span>
+	</div>
+	<br />
+
+	<div class="form-group">
+		<label asp-for="Preco" class="control-lab"></label>
+		<input asp-for="Preco" class="form-control" />
+		<span asp-validation-for="Preco" class="text-danger"></span>
+	</div>
+	<br />
+
+	<div class="form-group">
+		<label asp-for="Estoque" class="control-lab"></label>
+		<input asp-for="Estoque" class="form-control" />
+		<span asp-validation-for="Estoque" class="text-danger"></span>
+	</div>
+	<br />
+
+	<div class="form-group">
+		<label class="control-lab">Categoria</label>
+		<select asp-for="CategoriaId" class="form-control"
+				asp-items="@(new SelectList(ViewBag.Categorias, "Id", "Nome"))">
+			<option value="">Selecione...</option>
+		</select>
+		<span asp-validation-for="CategoriaId" class="text-danger"></span>
+	</div>
+	<br />
+
+	<div class="form-group">
+		<label class="control-lab">Fornecedor</label>
+		<select asp-for="FornecedorId" class="form-control"
+				asp-items="@(new SelectList(ViewBag.Fornecedores, "Id", "Nome"))">
+			<option value="">Selecione...</option>
+		</select>
+		<span asp-validation-for="FornecedorId" class="text-danger"></span>
+	</div>
+	<br />
+
+	<button type="submit" class="btn btn-primary">Salvar</button>
+	<a asp-action="Index" class="btn btn-dark">Cancelar</a>
+</form>

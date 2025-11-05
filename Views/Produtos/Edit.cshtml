@@ -1,0 +1,46 @@
+﻿@model Mercadinho.Models.Produto
+
+<h2>Editar Produto</h2>
+<br />
+
+<form asp-action="Edit" method="post">
+	<input type="hidden" asp-for="Id" />
+
+	<div class="form-group">
+		<label asp-for="Nome"></label>
+		<input asp-for="Nome" class="form-control" required />
+	</div>
+	<br />
+
+	<div class="form-group">
+		<label asp-for="Preco"></label>
+		<input asp-for="Preco" class="form-control" required />
+	</div>
+	<br />
+
+	<div class="form-group">
+		<label asp-for="Estoque"></label>
+		<input asp-for="Estoque" class="form-control" required />
+	</div>
+	<br />
+
+	<div class="form-group">
+		<label>Categoria</label>
+		<select asp-for="CategoriaId" class="form-control"
+				asp-items="@(new SelectList(ViewBag.Categorias, "Id", "Nome"))">
+		</select>
+	</div>
+	<br />
+
+	<div class="form-group">
+		<label>Fornecedor</label>
+		<select asp-for="FornecedorId" class="form-control"
+				asp-items="@(new SelectList(ViewBag.Fornecedores, "Id", "Nome"))">
+		</select>
+	</div>
+
+	<br />
+
+	<button type="submit" class="btn btn-primary">Salvar</button>
+	<a asp-action="Index" class="btn btn-dark">Cancelar</a>
+</form>
